@@ -1,0 +1,59 @@
+Q1. Why don't we use a single number for the label? Why is it an array of 10 elements?
+We use an array of 10 elements for one-hot encoding. This is because the cross-entropy loss function, used in multi-class classification, requires the target labels to be in this format. One-hot encoding converts a single class (e.g., class 3) into a vector where only one element is 1 (at index 3) and the rest are 0. This allows the network's output to be interpreted as a probability distribution.
+
+Q2. Why convert to a NumPy array?
+We convert the data to a NumPy array to enable vectorized operations. NumPy is highly optimized for mathematical computations on large arrays and matrices. Using NumPy allows the neural network to perform operations like matrix multiplication and element-wise calculations significantly faster than would be possible with native Python lists.
+
+Q3. Why are we doing this and what does this type of slicing result in?
+The slicing X[:, :,:, 0] is used to extract a single color channel from an image. This is necessary because the Fashion-MNIST images are grayscale, so all three color channels (if loaded) would contain identical information. This operation reduces the data dimensions to a single channel, which is all that is needed for this dataset.
+
+Q4. Why are we reshaping the data?
+The data is reshaped to flatten each 28x28 image into a 1D vector of 784 pixels. This is done because a fully connected neural network expects a 1D vector as input for each data sample.
+
+Q5. What is the learning rate?
+The learning rate is a hyperparameter that controls how much the model's weights and biases are adjusted with respect to the loss gradient during training. It determines the size of the steps taken to minimize the loss function.
+
+Q6. Why are the dimensions of the weights and biases the way they are?
+The dimensions of the weights and biases are chosen to ensure that matrix multiplication operations are valid. The weight matrix for a layer must have the shape (number of neurons in the next layer, number of neurons in the current layer) so that the output vector has the correct dimensions for the next layer.
+
+Q7. What is broadcasting and why do we need to broadcast the bias?
+Broadcasting is a NumPy feature that allows operations on arrays of different shapes by automatically expanding the smaller array to match the larger one. We need to broadcast the bias to add it to the result of a matrix multiplication, ensuring that the bias is correctly applied to every sample in a batch.
+
+Q8. What is np.random.randn? What's the shape of this matrix?
+np.random.randn generates a sample from the standard normal distribution (mean 0, variance 1). It is used for weight initialization to break symmetry and ensure that different neurons learn unique features. The shape of the wih matrix is (hidden_neurons, input_neurons).
+
+Q9. What are activation functions and why do we need them?
+Activation functions introduce non-linearity into the network. Without them, a neural network, regardless of its number of layers, could only learn linear relationships. Non-linear functions like ReLU are essential for learning complex patterns in data.
+
+Q10. What is the softmax function and why do we need it?
+The softmax function is an activation function used in the output layer of a multi-class neural network. It normalizes a vector of raw scores into a probability distribution where each element is between 0 and 1, and the sum of all elements is 1. This allows us to interpret the network's output as a probability for each class.
+
+Q11. What are loss functions and why do we need them?
+A loss function measures how well a model's predictions match the actual values. We need it to quantify the error of our model's predictions. The goal of training a neural network is to find the weights and biases that minimize this loss.
+
+Q12. What does the output choice we have here mean? It's an array of 10 elements per image, but why?
+The output is an array of 10 elements for each image because the model is performing a multi-class classification on 10 different categories of clothing. Each element in the array represents the model's predicted probability that the image belongs to a specific class.
+
+Q13. Why are we subtracting the mean of the inputs?
+We subtract the mean of the inputs as a form of data normalization. This centers the data around zero, which helps the optimization algorithm (gradient descent) to converge faster and more reliably.
+
+Q14. Why are we using the softmax function here?
+The softmax function is used to convert the raw, unscaled outputs of the final layer into a probability distribution over the 10 classes. This is necessary for multi-class classification, as the loss function (cross-entropy) expects the output in this format.
+
+Q15. Why are we doing a forward pass here instead of just using the outputs from the forward function?
+We perform a new forward pass within the backprop() function to ensure that all gradient calculations are based on the most recently updated weights and biases. Using old outputs would lead to incorrect gradients and a failed training process.
+
+Q16. What is the validation dataset and what do we mean by generalization?
+The validation dataset is a subset of the data not used for training. We use it to evaluate the model's performance during training and to check for overfitting. Generalization is a model's ability to perform well on new, unseen data.
+
+Q17. What are the parameters in the model and what do they mean?
+The parameters of the model are the weights and biases. They are the values that the model learns during training. The weights determine the strength of connections between neurons, and the biases allow the activation function to be shifted, giving the model more flexibility to fit the data.
+
+Q18. Why are we using argmax here? Why is this output different from the output of the model?
+The output of the model is a probability distribution (an array of 10 values). We use np.argmax to get the index of the highest probability, which corresponds to the model's single predicted class. The output is different because the model's output is a set of probabilities, while argmax gives a single, discrete prediction.
+
+
+
+
+
+
